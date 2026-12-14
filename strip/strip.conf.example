@@ -1,0 +1,29 @@
+# Desk strip configuration. Copy to strip.conf and edit.
+
+# Weather location (Open-Meteo, no API key needed) and the name shown on the card.
+lat = 52.3676
+lon = 4.9041
+place = Amsterdam
+
+# UI language: en or nl
+lang = en
+
+# Where the .ttf fonts live (relative to the working directory, or absolute).
+assets = third_party/fonts
+
+# Minutes between weather/calendar refreshes.
+refresh_min = 15
+
+# Keep the last good copy of each http(s) calendar here. When the server can't be reached,
+# the strip shows that copy, with "Updated HH:MM" once it is over an hour old.
+# On a failed fetch it retries after 20 s, doubling up to 5 min.
+# cache_dir = /root/deskstrip-cache
+
+# Calendars: one line each, "calendar = #RRGGBB <ics-url-or-file>".
+# iCloud: Calendar app → share calendar → Public Calendar → copy link (change webcal:// to https://)
+# Google: Calendar settings → "Secret address in iCal format"
+# Outlook: Settings → Calendar → Shared calendars → Publish → ICS link
+#   ("Can view when I'm busy" gives a free/busy feed: shown as time + Busy/Tentative)
+# The link is a secret address: keep strip.conf private.
+# calendar = #0A84FF https://example.com/work.ics
+# calendar = #30D158 /Users/me/personal.ics

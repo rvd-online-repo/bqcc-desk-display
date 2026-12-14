@@ -1,0 +1,24 @@
+#!/bin/sh
+# BQCC desk display, first boot.
+# gamadril's car packages (vehicle, hz-ui, ab5301b, ssv6x5x, wifimanager) are left out of the image by the build;
+# these disables only matter if one of them comes back.
+for s in vehicle hz-ui ab5301b hz-b500-audio ssv6x5x wpa_supplicant; do
+	[ -x /etc/init.d/$s ] && /etc/init.d/$s disable
+done
+# Secrets: the package build resets modes to 644.
+chmod 600 /etc/wpa_bqcc.conf /etc/strip.conf 2>/dev/null
+# Our services (also enabled at image build time; harmless to repeat).
+for s in mcud bqcc-wifi strip; do
+	[ -x /etc/init.d/$s ] && /etc/init.d/$s enable
+done
+# Time: Dutch NTP pool, Amsterdam time zone.
+uci -q batch <<'EOF'
+delete system.ntp.server
+add_list system.ntp.server='0.nl.pool.ntp.org'
+add_list system.ntp.server='1.nl.pool.ntp.org'
+add_list system.ntp.server='time.cloudflare.com'
+set system.@system[0].timezone='CET-1CEST,M3.5.0,M10.5.0/3'
+set system.@system[0].zonename='Europe/Amsterdam'
+commit system
+EOF
+exit 0

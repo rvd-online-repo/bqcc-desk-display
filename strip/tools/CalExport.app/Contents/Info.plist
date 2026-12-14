@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.deskstrip.calexport</string>
+  <key>CFBundleName</key><string>CalExport</string>
+  <key>CFBundleExecutable</key><string>calexport</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>CalExport writes today's and tomorrow's events to a local .ics file for the desk strip display.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>CalExport writes today's and tomorrow's events to a local .ics file for the desk strip display.</string>
+</dict>
+</plist>

@@ -1,0 +1,26 @@
+# Secrets and personal data: never commit
+secrets/*
+!secrets/*.example
+strip/strip.conf
+strip/data/
+
+# Build output
+strip/build/
+linux-build/out/
+strip/tools/b64d
+strip/tools/bqcc-bl
+strip/tools/curltest
+strip/tools/mcud
+strip/tools/uartspy
+strip/tools/CalExport.app/Contents/MacOS/
+strip/tools/CalExport.app/Contents/_CodeSignature/
+
+# Flash dumps, stock firmware and serial captures (vendor software / personal logs)
+bqcc-firmware/backup-*/
+bqcc-firmware/flash-*/
+bqcc-firmware/firmware*/
+bqcc-firmware/logs/
+*.bin
+*.img
+
+.DS_Store

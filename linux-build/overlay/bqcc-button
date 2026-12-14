@@ -1,0 +1,18 @@
+#!/bin/sh
+# BQCC push button (short press, reported by the MCU to mcud): screen off / on, like the stock firmware.
+# Off = backlight off (PWM7 + enable pin, via the display driver: bqcc-bl) and the picture blanked
+# (framebuffer powerdown; without it the image stays faintly visible). deskstrip keeps running,
+# so the clock is current when the screen comes back.
+# Installed as /usr/libexec/bqcc-button; mcud runs it with argument "short".
+STATE=/tmp/bqcc-screen-off
+FB=/sys/class/graphics/fb0/blank
+
+if [ -e "$STATE" ]; then
+	echo 0 > "$FB"                             # FB_BLANK_UNBLANK
+	/usr/bin/bqcc-bl on && rm -f "$STATE"
+	logger -t bqcc-button "screen on"
+else
+	/usr/bin/bqcc-bl off && touch "$STATE"
+	echo 4 > "$FB"                             # FB_BLANK_POWERDOWN
+	logger -t bqcc-button "screen off"
+fi

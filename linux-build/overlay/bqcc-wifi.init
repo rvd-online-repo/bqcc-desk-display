@@ -1,0 +1,36 @@
+#!/bin/sh /etc/rc.common
+# BQCC Wi-Fi: AIC8800D80 over SDIO (Radxa aic8800 driver, built against the Tina 5.4.61 kernel),
+# wpa_supplicant with /etc/wpa_bqcc.conf (secret, from secrets/ on the Mac) and udhcpc.
+# Replaces gamadril's ssv6x5x + wpa_supplicant services (HZ-B500 Wi-Fi chip). Time: sysntpd.
+START=94
+STOP=10
+USE_PROCD=1
+
+start_service() {
+	grep -q '^aic8800_bsp ' /proc/modules || insmod /usr/lib/bqcc/aic8800_bsp.ko
+	grep -q '^aic8800_fdrv ' /proc/modules || insmod /usr/lib/bqcc/aic8800_fdrv.ko
+	for i in 1 2 3 4 5 6 7 8 9 10; do [ -e /sys/class/net/wlan0 ] && break; sleep 1; done
+	ip link set wlan0 up
+
+	procd_open_instance wpa
+	procd_set_param command /usr/sbin/wpa_supplicant -i wlan0 -D nl80211 -c /etc/wpa_bqcc.conf
+	procd_set_param respawn 3600 5 0
+	procd_close_instance
+
+	procd_open_instance dhcp
+	procd_set_param command /sbin/udhcpc -f -i wlan0 -t 0 -T 3 -S
+	procd_set_param respawn 3600 5 0
+	procd_close_instance
+}
+
+stop_service() {
+	# Release the chip cleanly: after a warm reboot with the firmware still running it no longer
+	# answers SDIO CMD5 (only a power cycle helps), see BRINGUP.md.
+	ip link set wlan0 down 2>/dev/null
+	rmmod aic8800_fdrv 2>/dev/null
+	rmmod aic8800_bsp 2>/dev/null
+}
+
+service_stopped() {
+	stop_service
+}
